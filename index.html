@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Provash Kumer Sarker — Climate, uncertainty and financial markets</title>
+<meta name="description" content="Economist working on how climate and geopolitical uncertainty transmits into energy and financial markets, and the implications for monetary and prudential policy. PhD, Wuhan University. Joint Director, Bangladesh Bank.">
+<meta name="author" content="Provash Kumer Sarker">
+
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Provash Kumer Sarker">
+<meta property="og:description" content="Economist working on climate risk, uncertainty and financial markets. PhD Wuhan University; Joint Director, Bangladesh Bank.">
+<meta property="og:url" content="https://provash-econ.github.io/">
+<!-- Add once you have a photo at assets/photo.jpg:
+<meta property="og:image" content="https://provash-econ.github.io/assets/photo.jpg"> -->
+
+<link rel="canonical" href="https://provash-econ.github.io/">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..700,0..100,0..1&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --paper:#F5F5F1; --paper-deep:#EDEDE7;
+  --ink:#16181C; --ink-soft:#5C626B; --ink-faint:#8C929A;
+  --rule:#D9D9D1; --oxblood:#6E2231; --oxblood-lit:#8E3244;
+  --display:"Fraunces","Iowan Old Style",Georgia,serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --rail:5rem; --measure:41rem;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --paper:#131416; --paper-deep:#191B1E; --ink:#EDEDE8; --ink-soft:#A2A8B0;
+         --ink-faint:#767C85; --rule:#2C2F34; --oxblood:#D98C9C; --oxblood-lit:#EFA9B7; }
+}
+*,*::before,*::after{ box-sizing:border-box; }
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+@media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
+body{ margin:0; background:var(--paper); color:var(--ink); font-family:var(--body);
+      font-size:17px; line-height:1.62; -webkit-font-smoothing:antialiased; }
+a{ color:inherit; text-decoration:none; }
+
+.page{ max-width:60rem; margin:0 auto; padding:0 1.5rem 6rem; }
+.band{ display:grid; grid-template-columns:var(--rail) minmax(0,1fr); gap:0 2rem;
+       padding:3.5rem 0; border-top:1px solid var(--rule); }
+.sectionmark{ font-family:var(--mono); font-size:.78rem; letter-spacing:.06em;
+              color:var(--ink-faint); padding-top:.5rem; align-self:start;
+              position:sticky; top:2rem; }
+.band > .body{ min-width:0; }
+h2{ font-family:var(--body); font-size:.82rem; font-weight:600; letter-spacing:.14em;
+    text-transform:uppercase; color:var(--ink-soft); margin:.4rem 0 1.9rem; }
+
+/* masthead */
+.masthead{ display:grid; grid-template-columns:var(--rail) minmax(0,1fr);
+           gap:0 2rem; padding:5.5rem 0 3.5rem; }
+.eyebrow{ font-family:var(--mono); font-size:.8rem; color:var(--ink-soft); margin:0 0 2.1rem; }
+.eyebrow strong{ color:var(--ink); font-weight:500; letter-spacing:.04em; text-transform:uppercase; }
+.eyebrow .sep{ color:var(--rule); padding:0 .5rem; }
+.thesis{ font-family:var(--display); font-variation-settings:"opsz" 120,"SOFT" 20,"WONK" 0;
+         font-weight:350; font-size:clamp(1.95rem,5.2vw,3.2rem); line-height:1.14;
+         letter-spacing:-.018em; margin:0 0 1.6rem; max-width:23ch; }
+.mark{ background-image:linear-gradient(to top,
+       color-mix(in srgb,var(--oxblood) 22%,transparent) 0 .30em, transparent .30em); }
+.standfirst{ max-width:var(--measure); color:var(--ink-soft); margin:0 0 1.2rem; }
+.standfirst strong{ color:var(--ink); font-weight:500; }
+.portrait{ width:120px; height:150px; object-fit:cover; background:var(--paper-deep);
+           border:1px solid var(--rule); float:right; margin:.4rem 0 1.5rem 2rem; }
+.actions{ display:flex; flex-wrap:wrap; gap:.5rem .6rem; margin:2rem 0 3rem; }
+.actions a{ font-family:var(--mono); font-size:.8rem; padding:.42rem .8rem;
+            border:1px solid var(--rule); color:var(--ink-soft);
+            transition:border-color .18s,color .18s,background-color .18s; }
+.actions a:hover,.actions a:focus-visible{ border-color:var(--oxblood); color:var(--oxblood); }
+.actions a.primary{ border-color:var(--oxblood); color:var(--paper); background:var(--oxblood); }
+.actions a.primary:hover,.actions a.primary:focus-visible{
+  background:var(--oxblood-lit); border-color:var(--oxblood-lit); color:var(--paper); }
+
+.recently{ margin:0; max-width:var(--measure); }
+.recently dt{ font-family:var(--mono); font-size:.75rem; color:var(--ink-faint); }
+.recently dd{ margin:.1rem 0 .95rem; font-size:.94rem; color:var(--ink-soft);
+              padding-bottom:.95rem; border-bottom:1px solid var(--rule); }
+.recently dd:last-of-type{ border-bottom:none; }
+.recently a{ border-bottom:1px solid var(--rule); transition:color .18s,border-color .18s; }
+.recently a:hover,.recently a:focus-visible{ color:var(--oxblood); border-color:var(--oxblood); }
+
+/* research themes */
+.theme{ margin:0 0 2.6rem; max-width:var(--measure); }
+.theme:last-child{ margin-bottom:0; }
+.theme h3{ font-family:var(--display); font-variation-settings:"opsz" 40,"SOFT" 20,"WONK" 0;
+           font-weight:450; font-size:1.3rem; line-height:1.3; letter-spacing:-.01em; margin:0 0 .45rem; }
+.theme p{ margin:0 0 .55rem; color:var(--ink-soft); }
+.theme .refs{ font-family:var(--mono); font-size:.76rem; color:var(--ink-faint); }
+.theme .refs a{ border-bottom:1px solid var(--rule); transition:border-color .18s,color .18s; }
+.theme .refs a:hover,.theme .refs a:focus-visible{ color:var(--oxblood); border-color:var(--oxblood); }
+
+/* bibliography */
+.pubgroup{ font-family:var(--mono); font-size:.74rem; letter-spacing:.1em; text-transform:uppercase;
+           color:var(--ink-faint); margin:0 0 1.15rem; padding-bottom:.5rem;
+           border-bottom:1px solid var(--rule); }
+.biblio + .pubgroup{ margin-top:2.8rem; }
+.biblio{ list-style:none; margin:0; padding:0; }
+.biblio li{ position:relative; padding:0 0 1.35rem 2.6rem; margin:0 0 1.35rem;
+            border-bottom:1px solid var(--rule); max-width:var(--measure); }
+.biblio li:last-child{ border-bottom:none; margin-bottom:0; padding-bottom:0; }
+.biblio .num{ position:absolute; left:0; top:.18rem; font-family:var(--mono);
+              font-size:.78rem; color:var(--ink-faint); }
+.biblio .title{ display:block; font-weight:500; line-height:1.42; margin:0 0 .28rem; }
+.biblio .authors{ display:block; font-size:.93rem; color:var(--ink-soft); margin:0 0 .28rem; }
+.biblio .authors .me{ color:var(--ink); font-weight:600; }
+.biblio .venue{ display:block; font-family:var(--mono); font-size:.78rem;
+                color:var(--ink-faint); margin:0 0 .45rem; }
+.biblio .venue em{ font-style:normal; color:var(--oxblood); }
+.links{ font-family:var(--mono); font-size:.76rem; color:var(--ink-faint); }
+.links a{ color:var(--ink-soft); border-bottom:1px solid var(--rule);
+          transition:color .18s,border-color .18s; }
+.links a:hover,.links a:focus-visible{ color:var(--oxblood); border-color:var(--oxblood); }
+.links .dot{ padding:0 .45rem; color:var(--rule); }
+.footnote{ font-family:var(--mono); font-size:.74rem; color:var(--ink-faint);
+           margin:1.8rem 0 0; max-width:var(--measure); }
+.footnote a{ border-bottom:1px solid var(--rule); }
+.footnote a:hover,.footnote a:focus-visible{ color:var(--oxblood); border-color:var(--oxblood); }
+
+.status{ display:inline-block; font-family:var(--mono); font-size:.7rem;
+         letter-spacing:.06em; text-transform:uppercase; color:var(--oxblood);
+         border:1px solid color-mix(in srgb,var(--oxblood) 35%,transparent);
+         padding:.05rem .4rem; margin-left:.5rem; vertical-align:.08em; }
+
+/* metrics table */
+.metrics{ width:100%; max-width:var(--measure); border-collapse:collapse;
+          font-family:var(--mono); font-size:.82rem; margin:0 0 1.4rem; }
+.metrics th{ text-align:left; font-weight:400; color:var(--ink-faint); font-size:.72rem;
+             letter-spacing:.08em; text-transform:uppercase; padding:0 0 .6rem;
+             border-bottom:1px solid var(--rule); }
+.metrics td{ padding:.62rem 0; border-bottom:1px solid var(--rule); color:var(--ink-soft); }
+.metrics td:first-child{ color:var(--ink); }
+.metrics td.n{ text-align:right; font-variant-numeric:tabular-nums; color:var(--ink); }
+.metrics tr:last-child td{ border-bottom:none; }
+.asof{ font-family:var(--mono); font-size:.72rem; color:var(--ink-faint); margin:0 0 2.6rem; }
+
+/* plain entry lists */
+.entries{ list-style:none; margin:0 0 2.4rem; padding:0; max-width:var(--measure); }
+.entries:last-child{ margin-bottom:0; }
+.entries li{ display:grid; grid-template-columns:5.5rem minmax(0,1fr); gap:0 1rem;
+             padding:.7rem 0; border-bottom:1px solid var(--rule); }
+.entries li:last-child{ border-bottom:none; }
+.entries .when{ font-family:var(--mono); font-size:.76rem; color:var(--ink-faint); padding-top:.22rem; }
+.entries .what{ font-size:.96rem; }
+.entries .what span{ display:block; color:var(--ink-soft); font-size:.88rem; }
+.entries a{ border-bottom:1px solid var(--rule); transition:color .18s,border-color .18s; }
+.entries a:hover,.entries a:focus-visible{ color:var(--oxblood); border-color:var(--oxblood); }
+
+/* contact */
+.ask{ font-family:var(--display); font-variation-settings:"opsz" 60,"SOFT" 20,"WONK" 0;
+      font-weight:400; font-size:clamp(1.3rem,3vw,1.7rem); line-height:1.32;
+      letter-spacing:-.012em; margin:0 0 1.5rem; max-width:30ch; }
+.contactlist{ list-style:none; margin:0; padding:0; font-family:var(--mono); font-size:.84rem; }
+.contactlist li{ padding:.42rem 0; }
+.contactlist .k{ display:inline-block; width:7rem; color:var(--ink-faint); }
+.contactlist a{ border-bottom:1px solid var(--rule); transition:color .18s,border-color .18s; }
+.contactlist a:hover,.contactlist a:focus-visible{ color:var(--oxblood); border-color:var(--oxblood); }
+
+.colophon{ grid-column:1 / -1; font-family:var(--mono); font-size:.72rem; color:var(--ink-faint);
+           border-top:1px solid var(--rule); padding-top:1.4rem; margin-top:4rem; }
+.colophon a{ border-bottom:1px solid var(--rule); }
+
+:focus-visible{ outline:2px solid var(--oxblood); outline-offset:3px; }
+
+.rise{ animation:rise .7s cubic-bezier(.2,.7,.3,1) both; }
+.rise:nth-child(1){ animation-delay:.02s; }
+.rise:nth-child(2){ animation-delay:.10s; }
+.rise:nth-child(3){ animation-delay:.18s; }
+.rise:nth-child(4){ animation-delay:.26s; }
+@keyframes rise{ from{ opacity:0; transform:translateY(9px); } to{ opacity:1; transform:none; } }
+@media (prefers-reduced-motion:reduce){ .rise{ animation:none; } }
+
+@media (max-width:44rem){
+  body{ font-size:16px; }
+  .masthead,.band{ grid-template-columns:minmax(0,1fr); gap:0; }
+  .masthead{ padding-top:3rem; }
+  .band{ padding:2.6rem 0; }
+  .sectionmark{ position:static; padding:0 0 .9rem; }
+  .portrait{ float:none; display:block; margin:0 0 1.75rem; width:104px; height:130px; }
+  .entries li{ grid-template-columns:minmax(0,1fr); gap:.15rem; }
+  .contactlist .k{ display:block; width:auto; }
+}
+@media print{
+  :root{ --paper:#fff; --ink:#000; --ink-soft:#333; --ink-faint:#666; --rule:#ccc; --oxblood:#000; }
+  .actions,.portrait{ display:none; }
+  .band,.masthead{ grid-template-columns:minmax(0,1fr); page-break-inside:avoid; }
+}
+</style>
+</head>
+
+<body>
+<main class="page">
+
+<!-- ================= MASTHEAD ================= -->
+<header class="masthead">
+  <div class="sectionmark">§</div>
+  <div class="body">
+
+    <p class="eyebrow rise">
+      <strong>Provash Kumer Sarker</strong>
+      <span class="sep">/</span>PhD, Economics
+      <span class="sep">/</span>Joint Director, Bangladesh Bank
+    </p>
+
+    <!-- Add a headshot at assets/photo.jpg, or delete this line -->
+    <img class="portrait" src="assets/photo.jpg" alt="Portrait of Provash Kumer Sarker">
+
+    <h1 class="thesis rise">
+      I study how climate and geopolitical shocks reach
+      <span class="mark">financial markets</span> — and what
+      central banks should do when they arrive.
+    </h1>
+
+    <p class="standfirst rise">
+      My work uses nonlinear time-series and causal machine learning methods to trace
+      climate policy uncertainty, geopolitical risk and energy price shocks through
+      carbon, green bond, equity and real estate markets. I completed a
+      <strong>PhD in Economics at Wuhan University in 2024</strong> under the MOFCOM
+      Fellowship, and have published in <strong>Energy Economics</strong>,
+      <strong>Technological Forecasting and Social Change</strong> and
+      <strong>Global Finance Journal</strong>, among others.
+    </p>
+
+    <p class="standfirst rise">
+      I currently sit inside a central bank, which shapes the questions I ask: I see
+      how green refinancing lines, supervisory reporting and reserve management
+      actually work before they become variables in a regression. I am now looking
+      for a <strong>postdoctoral position in climate finance, energy economics or
+      macro-financial policy</strong>, where that vantage point can be turned into
+      identified, publishable research.
+      <!-- EDIT: add your availability date, e.g. "Available from January 2027." -->
+    </p>
+
+    <nav class="actions rise" aria-label="Key links">
+      <a class="primary" href="assets/cv.pdf">Curriculum vitae (PDF)</a>
+      <a href="mailto:provash.sarker@proton.me">Email</a>
+      <a href="https://scholar.google.com/citations?user=DEaSIpgAAAAJ&hl=en">Google Scholar</a>
+      <a href="https://ideas.repec.org/f/psa2036.html">RePEc</a>
+      <a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=3232378">SSRN</a>
+      <a href="https://orcid.org/0000-0002-2767-7252">ORCID</a>
+      <a href="https://www.linkedin.com/in/provash-sarker-ph-d-61789326a">LinkedIn</a>
+    </nav>
+
+    <dl class="recently">
+      <dt>2026</dt>
+      <dd>Invited by the UK Metascience Unit (UKRI) and the University of Sussex as an
+          expert evaluator for the
+          <a href="https://noveltyindicators.challenges.org/">Metascience Novelty Indicators Challenge</a>.</dd>
+      <dt>Jun 2026</dt>
+      <dd>Ranked 14th among economists in Bangladesh on RePEc (publications, last ten years).</dd>
+      <dt>2026</dt>
+      <dd>Three papers published on energy shocks, geopolitical risk and carbon intensity.</dd>
+      <dt>Ongoing</dt>
+      <dd>Advisory Board Member,
+          <a href="https://www.cell.com/heliyon/finance/editors">Heliyon Finance</a> (Elsevier).</dd>
+    </dl>
+
+  </div>
+</header>
+
+<!-- ================= §1 RESEARCH ================= -->
+<section class="band" id="research">
+  <div class="sectionmark">§1</div>
+  <div class="body">
+    <h2>Research agenda</h2>
+
+    <article class="theme">
+      <h3>Climate policy uncertainty as a priced risk factor</h3>
+      <p>
+        Uncertainty about future climate policy is not a background condition — it is a
+        shock that markets price, asymmetrically and nonlinearly. I have traced its
+        effects through carbon allowance and ESG prices, clean energy equities, green
+        bonds and REIT returns, using quantile, NARDL and threshold methods that let the
+        response differ between good and bad states.
+      </p>
+      <p class="refs">See <a href="#p5">[5]</a>, <a href="#p6">[6]</a>, <a href="#p8">[8]</a>, <a href="#p11">[11]</a></p>
+    </article>
+
+    <article class="theme">
+      <h3>Geopolitical risk and the energy–inflation channel</h3>
+      <p>
+        Wars, sanctions and trade escalation move energy prices, and energy prices move
+        headline inflation and real output through channels that standard linear models
+        understate. My work on UK agricultural output, tourism-sector inflation and
+        US–China tariff escalation isolates these asymmetric pass-through effects.
+      </p>
+      <p class="refs">See <a href="#p1">[1]</a>, <a href="#p9">[9]</a>, <a href="#p12">[12]</a></p>
+    </article>
+
+    <article class="theme">
+      <h3>What central banks and banks should actually do</h3>
+      <p>
+        The policy question behind all of it: when should a central bank respond to a
+        climate shock, and when should it look through? I am building a theoretical
+        framework for optimal green lending by banks under nonlinear policy interactions,
+        and extending it to the demographic side — how ageing populations and climate
+        stress jointly reshape the Phillips curve in developing economies.
+      </p>
+      <p class="refs">See <a href="#w1">[W1]</a>, <a href="#w2">[W2]</a>, <a href="#w3">[W3]</a></p>
+    </article>
+
+  </div>
+</section>
+
+<!-- ================= §2 WORK IN PROGRESS ================= -->
+<section class="band" id="working">
+  <div class="sectionmark">§2</div>
+  <div class="body">
+    <h2>Work in progress</h2>
+
+    <ol class="biblio">
+
+      <li id="w1">
+        <span class="num">[W1]</span>
+        <span class="title">Nonlinear policy interactions and optimal green lending by banks<span class="status">R&amp;R</span></span>
+        <span class="authors"><span class="me">P. K. Sarker</span></span>
+        <span class="venue">Revise and resubmit</span>
+        <span class="links"><a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=3232378">Draft on request</a></span>
+      </li>
+
+      <li id="w2">
+        <span class="num">[W2]</span>
+        <span class="title">The climate–ageing–labour trap: evidence from developing countries<span class="status">R&amp;R</span></span>
+        <span class="authors"><span class="me">P. K. Sarker</span></span>
+        <span class="venue">Revise and resubmit</span>
+        <span class="links"><a href="mailto:provash.sarker@proton.me">Draft on request</a></span>
+      </li>
+
+      <li id="w3">
+        <span class="num">[W3]</span>
+        <span class="title">Demographic change and the Phillips curve: mechanisms and measurement<span class="status">Under review</span></span>
+        <span class="authors"><span class="me">P. K. Sarker</span></span>
+        <span class="venue">Under review</span>
+        <span class="links"><a href="mailto:provash.sarker@proton.me">Draft on request</a></span>
+      </li>
+
+      <li id="w4">
+        <span class="num">[W4]</span>
+        <span class="title">How markets respond to biodiversity disclosure: an event study with sentiment overlay</span>
+        <span class="authors"><span class="me">P. K. Sarker</span></span>
+        <span class="venue">Working paper · Early evidence that voluntary biodiversity commitments are value-relevant</span>
+        <span class="links">
+          <a href="https://dx.doi.org/10.2139/ssrn.6281420">SSRN preprint</a><span class="dot">·</span>
+          <a href="https://doi.org/10.2139/ssrn.6281420">doi:10.2139/ssrn.6281420</a>
+        </span>
+      </li>
+
+    </ol>
+  </div>
+</section>
+
+<!-- ================= §3 PUBLICATIONS ================= -->
+<section class="band" id="publications">
+  <div class="sectionmark">§3</div>
+  <div class="body">
+    <h2>Publications</h2>
+
+    <p class="pubgroup">Selected journal articles</p>
+    <ol class="biblio">
+
+      <li id="p1">
+        <span class="num">[1]</span>
+        <span class="title">The asymmetric effects of energy inflation, agri-inflation and CPI on agricultural output: evidence from NARDL and SVAR models in the UK</span>
+        <span class="authors">A. M. Soliman, C.-K. Lau, Y. Cai, <span class="me">P. K. Sarker</span>, and S. Dastgir</span>
+        <span class="venue"><em>Energy Economics</em> · vol. 126 · 2023</span>
+      </li>
+
+      <li id="p2">
+        <span class="num">[2]</span>
+        <span class="title">Asymmetric effects of geopolitical risks and uncertainties on green bond markets</span>
+        <span class="authors">Y. Tang, X. H. Chen, <span class="me">P. K. Sarker</span>, and S. Baroudi</span>
+        <span class="venue"><em>Technological Forecasting and Social Change</em> · vol. 189 · 2023</span>
+      </li>
+
+      <li id="p3">
+        <span class="num">[3]</span>
+        <span class="title">Tail risk intersection between tech-tokens and tech-stocks</span>
+        <span class="authors">M. Abdullah, <span class="me">P. K. Sarker</span>, E. J. A. Abakah, A. K. Tiwari, and M. Z. Rehman</span>
+        <span class="venue"><em>Global Finance Journal</em> · vol. 61 · 2024</span>
+      </li>
+
+      <li id="p4">
+        <span class="num">[4]</span>
+        <span class="title">Short- and long-term interactions between Bitcoin and economic variables: evidence from the US</span>
+        <span class="authors">L. Wang, <span class="me">P. K. Sarker</span>, and E. Bouri</span>
+        <span class="venue"><em>Computational Economics</em> · 2022 · pp. 1305–1330</span>
+      </li>
+
+      <li id="p5">
+        <span class="num">[5]</span>
+        <span class="title">Asymmetric effects of climate policy uncertainty, geopolitical risk, and crude oil prices on clean energy prices</span>
+        <span class="authors"><span class="me">P. K. Sarker</span>, E. Bouri, and C. K. M. Lau</span>
+        <span class="venue"><em>Environmental Science and Pollution Research</em> · vol. 30 · 2022 · pp. 15797–15807</span>
+      </li>
+
+      <li id="p6">
+        <span class="num">[6]</span>
+        <span class="title">Quantile effects of climate policy uncertainty, economic policy uncertainty, and interest rates on REIT returns: evidence from the United States</span>
+        <span class="authors"><span class="me">P. K. Sarker</span> and X. H. Chen</span>
+        <span class="venue"><em>Economic Notes</em> · vol. 54(2) · 2025</span>
+      </li>
+
+      <li id="p7">
+        <span class="num">[7]</span>
+        <span class="title">Real-world asset tokens and commodities: static and dynamic linkages</span>
+        <span class="authors">A. K. Tiwari, M. Abdullah, <span class="me">P. K. Sarker</span>, and E. J. A. Abakah</span>
+        <span class="venue"><em>China Accounting and Finance Review</em> · 2025 · pp. 1–30</span>
+      </li>
+
+      <li id="p8">
+        <span class="num">[8]</span>
+        <span class="title">Asymmetric effects of climate policy uncertainty and energy prices on bitcoin prices</span>
+        <span class="authors"><span class="me">P. K. Sarker</span>, C. K. M. Lau, and A. K. Pradhan</span>
+        <span class="venue"><em>Innovation and Green Development</em> · vol. 2(2) · 2023</span>
+      </li>
+
+    </ol>
+
+    <p class="pubgroup">Book chapters</p>
+    <ol class="biblio">
+
+      <li>
+        <span class="num">[9]</span>
+        <span class="title">The monetary policy of climate change</span>
+        <span class="authors"><span class="me">P. K. Sarker</span></span>
+        <span class="venue">In <em>Encyclopedia of Monetary Policy, Financial Markets and Banking</em> · vol. 2 · Academic Press · 2025 · pp. 40–49</span>
+      </li>
+
+      <li>
+        <span class="num">[10]</span>
+        <span class="title">Climate change and financial markets in emerging economies</span>
+        <span class="authors"><span class="me">P. K. Sarker</span></span>
+        <span class="venue">In <em>Encyclopedia of Monetary Policy, Financial Markets and Banking</em> · vol. 3 · Academic Press · 2025 · pp. 237–242</span>
+      </li>
+
+    </ol>
+
+    <p class="pubgroup">Other peer-reviewed articles</p>
+    <ol class="biblio">
+
+      <li id="p9">
+        <span class="num">[11]</span>
+        <span class="title">Inflation in the tourism sector: new evidence from climate and geopolitical spillover effects</span>
+        <span class="authors">P. Palaios, <span class="me">P. K. Sarker</span>, and F. Leventis</span>
+        <span class="venue"><em>International Journal of Tourism Research</em> · 2025</span>
+      </li>
+
+      <li id="p10">
+        <span class="num">[12]</span>
+        <span class="title">Assessing the impact of indigenous farmers' food literacy on millet production: evidence from Eastern India</span>
+        <span class="authors">P. Swain, A. K. Pradhan, and <span class="me">P. K. Sarker</span></span>
+        <span class="venue"><em>Socio-Ecological Practice Research</em> · vol. 6(4) · 2024 · pp. 483–501</span>
+      </li>
+
+      <li id="p11">
+        <span class="num">[13]</span>
+        <span class="title">Nonlinear effects of climate policy uncertainty on carbon allowance and ESG prices: evidence from the US</span>
+        <span class="authors"><span class="me">P. K. Sarker</span></span>
+        <span class="venue"><em>Energy Research Letters</em> · vol. 6(1) · 2025</span>
+      </li>
+
+      <li id="p12">
+        <span class="num">[14]</span>
+        <span class="title">Tariffs and turmoil: energy market volatility amid US–China trade escalation</span>
+        <span class="authors"><span class="me">P. K. Sarker</span></span>
+        <span class="venue"><em>Energy Research Letters</em> · vol. 7 · 2026</span>
+        <span class="links"><a href="https://doi.org/10.46557/001c.156405">doi:10.46557/001c.156405</a></span>
+      </li>
+
+      <li id="p13">
+        <span class="num">[15]</span>
+        <span class="title">Geopolitical risk, wartime economic policy uncertainty, and carbon intensity</span>
+        <span class="authors"><span class="me">P. K. Sarker</span></span>
+        <span class="venue"><em>Economics and Business Letters</em> · vol. 15(3) · 2026 · pp. 202–214</span>
+        <span class="links"><a href="https://doi.org/10.17811/ebl.15.3.2026.202-214">doi:10.17811/ebl.15.3.2026.202-214</a></span>
+      </li>
+
+      <li id="p14">
+        <span class="num">[16]</span>
+        <span class="title">Energy price shocks and climate concern: a causal forest analysis</span>
+        <span class="authors"><span class="me">P. K. Sarker</span></span>
+        <span class="venue"><em>Economics Bulletin</em> · vol. 46(2) · 2026 · pp. 710–722</span>
+      </li>
+
+      <li id="p15">
+        <span class="num">[17]</span>
+        <span class="title">Co-movement and Granger causality between Bitcoin and M2, inflation and economic policy uncertainty: evidence from the UK and Japan</span>
+        <span class="authors"><span class="me">P. K. Sarker</span> and L. Wang</span>
+        <span class="venue"><em>Heliyon</em> · vol. 8(10) · 2022</span>
+      </li>
+
+      <li id="p16">
+        <span class="num">[18]</span>
+        <span class="title">COVID crisis: fiscal, monetary and macro-financial policy responses</span>
+        <span class="authors"><span class="me">P. K. Sarker</span></span>
+        <span class="venue"><em>Theoretical and Applied Economics</em> · vol. 3 · 2020</span>
+      </li>
+
+      <li id="p17">
+        <span class="num">[19]</span>
+        <span class="title">Analyzing urban sprawl and sustainable development in Dhaka, Bangladesh</span>
+        <span class="authors">L. Wang and <span class="me">P. K. Sarker</span></span>
+        <span class="venue"><em>Journal of Economics and Sustainable Development</em> · 2020</span>
+      </li>
+
+    </ol>
+
+    <p class="footnote">
+      Methodological notes on
+      <a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=3232378">kinked regression and threshold estimation</a>
+      and on bank lending for the green transition are available on SSRN with replication code.
+      Full list and citation record on
+      <a href="https://scholar.google.com/citations?user=DEaSIpgAAAAJ&hl=en">Google Scholar</a>.
+    </p>
+
+  </div>
+</section>
+
+<!-- ================= §4 RESEARCH PROFILE ================= -->
+<section class="band" id="profile">
+  <div class="sectionmark">§4</div>
+  <div class="body">
+    <h2>Research profile</h2>
+
+    <table class="metrics">
+      <thead>
+        <tr><th>Index</th><th>Citations</th><th>h-index</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Google Scholar</td><td class="n">651</td><td class="n">10</td></tr>
+        <tr><td>Scopus</td><td class="n">407</td><td class="n">7</td></tr>
+        <tr><td>Web of Science</td><td class="n">329</td><td class="n">6</td></tr>
+      </tbody>
+    </table>
+    <p class="asof">As of 1 August 2026 · RePEc: 14th among economists in Bangladesh (last ten years)</p>
+
+    <p class="pubgroup">Methods</p>
+    <ul class="entries">
+      <li><span class="when">Econometrics</span>
+        <span class="what">Nonlinear and asymmetric time series (NARDL, SVAR, quantile, threshold and kinked regression); panel data</span></li>
+      <li><span class="when">Causal ML</span>
+        <span class="what">Causal forests, double/debiased machine learning, Lasso</span></li>
+      <li><span class="when">Software</span>
+        <span class="what">Stata, R, Python</span></li>
+    </ul>
+
+    <p class="pubgroup">Awards</p>
+    <ul class="entries">
+      <li><span class="when">2026</span>
+        <span class="what">Invited expert evaluator, Metascience Novelty Indicators Challenge
+          <span>UK Metascience Unit (UKRI) and University of Sussex</span></span></li>
+      <li><span class="when">2019</span>
+        <span class="what">Dean's Award for Academic Performance
+          <span>Wuhan University</span></span></li>
+      <li><span class="when">2018</span>
+        <span class="what">MOFCOM Fellowship
+          <span>Government of China, full PhD funding</span></span></li>
+    </ul>
+
+  </div>
+</section>
+
+<!-- ================= §5 SERVICE ================= -->
+<section class="band" id="service">
+  <div class="sectionmark">§5</div>
+  <div class="body">
+    <h2>Editorial &amp; professional service</h2>
+
+    <ul class="entries">
+      <li><span class="when">Editorial</span>
+        <span class="what">Advisory Board Member,
+          <a href="https://www.cell.com/heliyon/finance/editors">Heliyon Finance</a> (Elsevier)</span></li>
+      <li><span class="when">Refereeing</span>
+        <span class="what">130+ verified peer reviews across 30+ journals
+          <span>Elsevier, Springer Nature, Wiley, Taylor &amp; Francis</span></span></li>
+      <li><span class="when">2026</span>
+        <span class="what">Programme Committee,
+          <a href="https://itise.ugr.es/">International Conference on Time Series and Forecasting</a>
+          <span>Gran Canaria, Spain</span></span></li>
+      <li><span class="when">2025</span>
+        <span class="what">Programme Committee,
+          <a href="https://www.efmaefm.org/0EFMAMEETINGS/EFMA%20ANNUAL%20MEETINGS/2025-Greece/programCommittee.php">European Financial Management Association Annual Meetings</a>
+          <span>Athens, Greece</span></span></li>
+    </ul>
+
+    <p class="pubgroup">Conference presentations</p>
+    <ul class="entries">
+      <li><span class="when">Nov 2024</span>
+        <span class="what">The Central Bank of Bangladesh and foreign exchange reserve management
+          <span>Policy Dialogue on Financial and Economic Reforms in Bangladesh · BRAC Business School, Dhaka</span></span></li>
+      <li><span class="when">Jul 2023</span>
+        <span class="what">Asymmetric effects of energy inflation, agri-inflation and CPI on agricultural output
+          <span>Pacific Rim Conference for Digital Technology and Green Growth · Tokyo</span></span></li>
+    </ul>
+
+    <p class="pubgroup">Memberships</p>
+    <ul class="entries">
+      <li><span class="when">IMF</span><span class="what">ICMStat Community for Macroeconomic Statisticians</span></li>
+      <li><span class="when">INET</span><span class="what">Institute for New Economic Thinking</span></li>
+      <li><span class="when">WEA</span><span class="what">World Economics Association</span></li>
+    </ul>
+
+  </div>
+</section>
+
+<!-- ================= §6 CONTACT ================= -->
+<section class="band" id="contact">
+  <div class="sectionmark">§6</div>
+  <div class="body">
+    <h2>Contact</h2>
+
+    <p class="ask">
+      I&rsquo;m seeking a <span class="mark">postdoctoral position</span> in climate
+      finance, energy economics or macro-financial policy, and I reply to every email.
+    </p>
+
+    <ul class="contactlist">
+      <li><span class="k">Email</span><a href="mailto:provash.sarker@proton.me">provash.sarker@proton.me</a></li>
+      <li><span class="k">Affiliation</span>Bangladesh Bank, Motijheel C/A, Dhaka 1000</li>
+      <li><span class="k">Scholar</span><a href="https://scholar.google.com/citations?user=DEaSIpgAAAAJ&hl=en">Google Scholar</a></li>
+      <li><span class="k">RePEc</span><a href="https://ideas.repec.org/f/psa2036.html">ideas.repec.org</a></li>
+      <li><span class="k">SSRN</span><a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=3232378">Author page</a></li>
+      <li><span class="k">ORCID</span><a href="https://orcid.org/0000-0002-2767-7252">0000-0002-2767-7252</a></li>
+      <li><span class="k">Scopus</span><a href="https://www.scopus.com/authid/detail.uri?authorId=57406426800">57406426800</a></li>
+      <li><span class="k">Web of Science</span><a href="https://www.webofscience.com/wos/author/record/AAC-7005-2022">AAC-7005-2022</a></li>
+      <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/provash-sarker-ph-d-61789326a">provash-sarker</a></li>
+      <li><span class="k">ResearchGate</span><a href="https://www.researchgate.net/profile/Provash-Kumer-Sarker">Provash-Kumer-Sarker</a></li>
+    </ul>
+
+  </div>
+
+  <p class="colophon">
+    Last updated August 2026 · Views expressed here are my own and do not represent
+    Bangladesh Bank · Set in Fraunces and IBM Plex
+  </p>
+</section>
+
+</main>
+</body>
+</html>
