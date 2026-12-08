@@ -13,9 +13,9 @@
 /* VOICE: formal, calm, scholarly — a well-set journal page.
    IDEA: the site behaves like a working paper: title page, abstract, then sections.
    PICTURE: impulse-response curves with confidence bands, the economist's signature figure.
-   COLOUR and TYPE: deep forest green field, white paper, one saffron accent; Source Serif 4 + Source Sans 3.
-   LAYOUT: full-width green title band, then white sections up to 1100px with a sticky section bar. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1714);--paper:light-dark(#f4f7f5,#13201c);--ink:light-dark(#16201d,#e6ece9);--mute:light-dark(#55625d,#9fb0a9);--line:light-dark(#dbe3df,#24342f);--green:light-dark(#0f4a3c,#0b3a2f);--acc:light-dark(#b86e00,#f2b445);--link:light-dark(#0f5d4a,#7fd1b6)}
+   COLOUR and TYPE: minimal white paper, near-black ink, one academic blue; Source Serif 4 + Source Sans 3.
+   LAYOUT: white title area, light grey bands between sections, content up to 1100px, sticky section bar. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1218);--paper:light-dark(#f6f7f9,#161a22);--ink:light-dark(#15181d,#e8eaee);--mute:light-dark(#596170,#a3abb8);--line:light-dark(#e1e4e9,#262c37);--green:light-dark(#1a4fa0,#3b6fc2);--acc:light-dark(#1a4fa0,#8fb4ec);--link:light-dark(#1a4fa0,#8fb4ec);--on-acc:light-dark(#ffffff,#0d1420)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
@@ -31,12 +31,12 @@ a{color:var(--link);text-underline-offset:3px}
 <body>
 
 <style>
-nav.top{position:sticky;top:0;z-index:5;background:var(--green);color:#fff;border-bottom:1px solid #ffffff22}
+nav.top{position:sticky;top:0;z-index:5;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
 nav.top .wrap{display:flex;align-items:center;gap:20px;padding:0 max(5vw,18px);max-width:calc(1100px + 10vw)}
-nav.top .me{font-family:"Source Serif 4",serif;font-weight:600;font-size:18px;color:#fff;text-decoration:none;white-space:nowrap;padding:14px 0}
+nav.top .me{font-family:"Source Serif 4",serif;font-weight:600;font-size:18px;color:var(--ink);text-decoration:none;white-space:nowrap;padding:14px 0}
 nav.top .links{display:flex;gap:4px;margin-left:auto}
-nav.top .links a{color:#d7e8e1;text-decoration:none;font-size:15px;font-weight:600;padding:14px 10px;white-space:nowrap}
-nav.top .links a:hover,nav.top .links a:focus-visible{color:#fff;box-shadow:inset 0 -3px 0 #f2b445;outline:none}
+nav.top .links a{color:var(--mute);text-decoration:none;font-size:15px;font-weight:600;padding:14px 10px;white-space:nowrap}
+nav.top .links a:hover,nav.top .links a:focus-visible{color:var(--ink);box-shadow:inset 0 -3px 0 var(--acc);outline:none}
 @media(max-width:760px){nav.top .wrap{flex-wrap:wrap;gap:0}nav.top .me{padding:10px 0 0}nav.top .links{margin-left:-10px;width:calc(100% + 10px)}}
 @media(min-width:901px){nav.top{position:sticky}}
 @media(max-width:900px){nav.top{position:static}}
@@ -55,19 +55,21 @@ nav.top .links a:hover,nav.top .links a:focus-visible{color:#fff;box-shadow:inse
 </nav>
 
 <style>
-.hero{background:var(--green);color:#fff;padding-top:clamp(36px,6vw,80px);padding-bottom:0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
-.avatar{display:block;width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid #f2b445;box-shadow:0 6px 18px #00000040;margin:0 0 20px;background:#0b3a2f}
+.hero{background:var(--bg);color:var(--ink);padding-top:clamp(36px,6vw,72px);padding-bottom:clamp(24px,4vw,48px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.avatar{display:block;width:112px;height:112px;border-radius:50%;object-fit:cover;border:1px solid var(--line);margin:0 0 20px;background:var(--paper)}
 .hero h1{font-size:clamp(38px,5.2vw,58px);font-weight:700;letter-spacing:-.01em}
-.hero .role{font-size:clamp(19px,2vw,22px);color:#cfe6dc;margin:14px 0 4px;font-weight:600}
-.hero .aff{color:#a9cbbd;margin:0 0 22px}
-.hero .bio{max-width:62ch;color:#eaf4f0;margin:0 0 26px}
+.hero .role{font-size:clamp(19px,2vw,22px);color:var(--ink);margin:14px 0 4px;font-weight:600}
+.hero .aff{color:var(--mute);margin:0 0 22px}
+.hero .bio{max-width:62ch;color:var(--ink);margin:0 0 26px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none}
-.chips a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1px solid #ffffff44;border-radius:999px;color:#fff;text-decoration:none;font-size:15px;font-weight:600}
-.chips a:hover,.chips a:focus-visible{background:#ffffff1a;border-color:#f2b445;outline:none}
-.chips a.cv{background:#f2b445;color:#1b1500;border-color:#f2b445}
-.fig{position:relative;align-self:stretch;min-height:320px}
-.fig svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.chips a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;color:var(--link);text-decoration:none;font-size:15px;font-weight:600}
+.chips a:hover,.chips a:focus-visible{background:var(--paper);border-color:var(--acc);outline:none}
+.chips a.cv{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+.chips a.cv:hover,.chips a.cv:focus-visible{background:var(--acc);filter:brightness(1.12)}
+.fig{position:relative;min-height:360px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;display:block;color:var(--ink)}
+.fig .ca{stroke:var(--acc)}.fig .cb{stroke:var(--mute)}.fig .sa{stop-color:var(--acc)}.fig .sb{stop-color:var(--mute)}.fig .lab{fill:var(--mute)}.fig .dot{fill:var(--ink)}
 .stats{background:var(--paper);border-bottom:1px solid var(--line)}
 .stats .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0 max(5vw,18px);max-width:calc(1100px + 10vw)}
 .stat{padding:22px 18px 20px 0}
@@ -94,28 +96,28 @@ nav.top .links a:hover,nav.top .links a:focus-visible{color:#fff;box-shadow:inse
       </ul>
     </div>
     <div class="fig" aria-hidden="true">
-      <svg viewBox="0 0 560 360" preserveAspectRatio="xMidYMax meet">
+      <svg viewBox="0 0 560 360" preserveAspectRatio="xMidYMid meet">
         <defs>
-          <linearGradient id="bandA" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f2b445" stop-opacity=".38"/><stop offset="1" stop-color="#f2b445" stop-opacity=".12"/></linearGradient>
-          <linearGradient id="bandB" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7fd1b6" stop-opacity=".30"/><stop offset="1" stop-color="#7fd1b6" stop-opacity=".08"/></linearGradient>
+          <linearGradient id="bandA" x1="0" x2="0" y1="0" y2="1"><stop class="sa" offset="0" stop-opacity=".22"/><stop class="sa" offset="1" stop-opacity=".06"/></linearGradient>
+          <linearGradient id="bandB" x1="0" x2="0" y1="0" y2="1"><stop class="sb" offset="0" stop-opacity=".20"/><stop class="sb" offset="1" stop-opacity=".05"/></linearGradient>
         </defs>
-        <g stroke="#ffffff" stroke-opacity=".12">
+        <g stroke="currentColor" stroke-opacity=".08">
           <line x1="40" x2="540" y1="80" y2="80"/><line x1="40" x2="540" y1="150" y2="150"/><line x1="40" x2="540" y1="290" y2="290"/>
         </g>
-        <line x1="40" x2="540" y1="220" y2="220" stroke="#fff" stroke-opacity=".55" stroke-dasharray="4 5"/>
+        <line x1="40" x2="540" y1="220" y2="220" stroke="currentColor" stroke-opacity=".45" stroke-dasharray="4 5"/>
         <path d="M40 220 C 90 120, 130 70, 180 82 S 270 160, 330 196 S 450 228, 540 222 L 540 236 C 450 246, 360 236, 330 228 S 250 196, 180 150 S 90 190, 40 220 Z" fill="url(#bandA)"/>
-        <path d="M40 220 C 90 150, 130 108, 180 116 S 270 182, 330 212 S 450 232, 540 229" fill="none" stroke="#f2b445" stroke-width="4" stroke-linecap="round"/>
+        <path class="ca" d="M40 220 C 90 150, 130 108, 180 116 S 270 182, 330 212 S 450 232, 540 229" fill="none" stroke-width="3.5" stroke-linecap="round"/>
         <path d="M40 220 C 100 250, 150 300, 210 296 S 320 250, 380 236 S 480 222, 540 221 L 540 210 C 480 208, 390 214, 360 220 S 260 236, 210 250 S 100 214, 40 220 Z" fill="url(#bandB)"/>
-        <path d="M40 220 C 100 236, 150 276, 210 274 S 320 244, 375 229 S 480 218, 540 216" fill="none" stroke="#a6e3cf" stroke-width="3" stroke-linecap="round"/>
-        <g fill="#fff" fill-opacity=".85">
-          <circle cx="180" cy="116" r="6"/><circle cx="210" cy="274" r="5"/>
+        <path class="cb" d="M40 220 C 100 236, 150 276, 210 274 S 320 244, 375 229 S 480 218, 540 216" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+        <g class="dot">
+          <circle cx="180" cy="116" r="5"/><circle cx="210" cy="274" r="4"/>
         </g>
-        <g fill="#cfe6dc" font-family="Source Sans 3, sans-serif" font-size="15" font-weight="600">
+        <g class="lab" font-family="Source Sans 3, sans-serif" font-size="15" font-weight="600">
           <text x="196" y="104">shock response</text>
           <text x="226" y="306">with 90% band</text>
-          <text x="470" y="348" fill-opacity=".7">horizon →</text>
+          <text x="470" y="348">horizon →</text>
         </g>
-        <line x1="40" x2="540" y1="330" y2="330" stroke="#fff" stroke-opacity=".35"/>
+        <line x1="40" x2="540" y1="330" y2="330" stroke="currentColor" stroke-opacity=".3"/>
       </svg>
     </div>
   </div>
@@ -196,7 +198,7 @@ h3{font-size:22px;margin:0 0 12px}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .seg button{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
 .seg button:focus-visible,#q:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #q{font:16px "Source Sans 3",sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);flex:1 1 220px;max-width:340px;margin-left:auto}
 .count{color:var(--mute);font-size:15px;margin:0 0 6px}
@@ -248,7 +250,7 @@ h3{font-size:22px;margin:0 0 12px}
 </section>
 
 <style>
-#service{background:var(--paper);border-top:1px solid var(--line)}
+#service{background:var(--bg);border-top:1px solid var(--line)}
 .svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
 .svc ul{padding-left:1.1em;margin:0}
 .svc li{margin-bottom:8px}
@@ -285,15 +287,13 @@ h3{font-size:22px;margin:0 0 12px}
 </section>
 
 <style>
-.contact{background:var(--green);color:#eaf4f0}
-.contact h2{color:#fff}
-.contact a{color:#f2c46b}
+.contact{background:var(--paper);color:var(--ink);border-top:1px solid var(--line)}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px)}
 .cgrid address{font-style:normal;font-size:18px;line-height:1.7}
 .ids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;list-style:none;padding:0;margin:0}
-.ids li{padding:8px 0;border-bottom:1px solid #ffffff22;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.ids span{color:#a9cbbd}
-footer{font-size:14px;color:#a9cbbd;margin-top:44px}
+.ids li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.ids span{color:var(--mute)}
+footer{font-size:14px;color:var(--mute);margin-top:44px;padding-top:18px;border-top:1px solid var(--line)}
 @media(max-width:820px){.cgrid,.ids{grid-template-columns:1fr}}
 </style>
 <section class="band contact" id="contact">
