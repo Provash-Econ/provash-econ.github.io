@@ -433,7 +433,7 @@ footer{font-size:14px;color:var(--mute);margin-top:44px;padding-top:18px;border-
 <script>
 {
 const P=[
-{y:2026,k:'j',t:'Energy price shocks and climate concern: A causal forest analysis',a:'Provash Kumer Sarker',v:'Economics Bulletin',d:'46(2), 710–722'},
+{y:2026,k:'j',t:'Energy price shocks and climate concern: A causal forest analysis',a:'Provash Kumer Sarker',v:'Economics Bulletin',d:'46(2), 710–722',url:'https://www.accessecon.com/Pubs/EB/2026/Volume46/EB-26-V46-I2-P62.pdf'},
 {y:2026,k:'j',t:'Geopolitical risk, wartime economic policy uncertainty, and carbon intensity',a:'Provash Kumer Sarker',v:'Economics and Business Letters',d:'15(3), 202–214',doi:'10.17811/ebl.15.3.2026.202-214'},
 {y:2026,k:'j',t:'Tariffs and turmoil: Energy market volatility amid US–China trade escalation',a:'Provash Kumer Sarker',v:'Energy Research Letters',d:'7',doi:'10.46557/001c.156405'},
 {y:2025,k:'c',t:'Climate change and financial markets in emerging economies',a:'Provash Kumer Sarker',v:'Encyclopedia of Monetary Policy, Financial Markets and Banking',d:'Vol. 3, 237–242. Academic Press',doi:'10.1016/B978-0-44-313776-1.00287-7'},
@@ -458,7 +458,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const me='Provash Kumer Sarker';
 let kind='all',q='';
 const list=document.getElementById('pubList'),count=document.getElementById('count');
-function link(p){return p.doi?'https://doi.org/'+p.doi:'https://scholar.google.com/scholar?q='+encodeURIComponent('"'+p.t+'"')}
+function link(p){return p.doi?'https://doi.org/'+p.doi:p.url?p.url:'https://scholar.google.com/scholar?q='+encodeURIComponent('"'+p.t+'"')}
 function render(){
   const ql=q.trim().toLowerCase();
   const rows=P.filter(p=>(kind==='all'||p.k===kind)&&(!ql||(p.t+' '+p.a+' '+p.v+' '+p.y).toLowerCase().includes(ql)));
@@ -469,7 +469,7 @@ function render(){
     '<li><div><div class="t">'+esc(p.t)+(kind==='all'&&p.k!=='j'?'<span class="kind">'+KN[p.k]+'</span>':'')+'</div>'+
     '<div class="a">'+esc(p.a).replace(me,'<b>'+me+'</b>')+'</div>'+
     '<div class="v">'+(p.k==='c'?'In ':'')+'<i>'+esc(p.v)+'</i>'+(p.d?', '+esc(p.d):'')+'</div></div>'+
-    '<a class="go" href="'+link(p)+'">'+(p.doi?'DOI ↗':'Find ↗')+'</a></li>').join('')+'</ol>').join('');
+    '<a class="go" href="'+link(p)+'">'+(p.doi?'DOI ↗':p.url?'PDF ↗':'Find ↗')+'</a></li>').join('')+'</ol>').join('');
 }
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
   kind=b.dataset.k;
