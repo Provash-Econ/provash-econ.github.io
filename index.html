@@ -91,7 +91,6 @@ nav.top .links a:hover,nav.top .links a:focus-visible{color:var(--ink);box-shado
       <ul class="chips">
         <li><a class="cv" href="cv.pdf"><svg class="ic" aria-hidden="true"><use href="#i-cv"/></svg>Curriculum vitae</a></li>
         <li><a href="https://scholar.google.com/citations?user=DEaSIpgAAAAJ"><svg class="ic" aria-hidden="true"><use href="#i-google-scholar"/></svg>Google Scholar</a></li>
-        <li><a href="https://ideas.repec.org/f/psa2036.html"><svg class="ic" aria-hidden="true"><use href="#i-ideas-repec"/></svg>RePEc</a></li>
         <li><a href="https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=3232378"><svg class="ic" aria-hidden="true"><use href="#i-ssrn"/></svg>SSRN</a></li>
         <li><a href="https://orcid.org/0000-0002-2767-7252"><svg class="ic" aria-hidden="true"><use href="#i-orcid"/></svg>ORCID</a></li>
       </ul>
@@ -244,7 +243,6 @@ h3{font-size:22px;margin:0 0 12px}
   <div class="wrap">
     <h2>Presentations</h2>
     <ul class="talks">
-      <li><span class="d">2026</span><div><b>AI and monetary policy transmission</b><div class="w">Bangladesh Bank, Dhaka</div></div></li>
       <li><span class="d">Nov 2024</span><div><b>Bangladesh Bank foreign-exchange reserve management</b><div class="w">Policy Dialogue on Financial and Economic Reforms in Bangladesh, BRAC Business School, Dhaka</div></div></li>
       <li><span class="d">Jul 2023</span><div><b>Energy inflation, agri-inflation and agricultural output in the UK</b><div class="w">Pacific Rim Conference for Digital Technology and Green Growth, Tokyo</div></div></li>
     </ul>
@@ -293,11 +291,14 @@ h3{font-size:22px;margin:0 0 12px}
 .contact{background:var(--paper);color:var(--ink);border-top:1px solid var(--line)}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .cgrid address{font-style:normal;font-size:18px;line-height:1.7}
-.ids{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
-.ids a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--link);text-decoration:none;font-weight:600;font-size:15px}
-.ids a:hover,.ids a:focus-visible{border-color:var(--acc);outline:none}
+.ids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px;list-style:none;padding:0;margin:0}
+.ids li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:2px 0;border-bottom:1px solid var(--line)}
+.ids span{color:var(--mute)}
+.ids a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--link);border-radius:8px}
+.ids a .ic{width:24px;height:24px}
+.ids a:hover,.ids a:focus-visible{background:var(--bg);outline:2px solid var(--acc)}
 footer{font-size:14px;color:var(--mute);margin-top:44px;padding-top:18px;border-top:1px solid var(--line)}
-@media(max-width:820px){.cgrid{grid-template-columns:1fr}}
+@media(max-width:820px){.cgrid,.ids{grid-template-columns:1fr}}
 </style>
 <section class="band contact" id="contact">
   <div class="wrap">
@@ -306,14 +307,15 @@ footer{font-size:14px;color:var(--mute);margin-top:44px;padding-top:18px;border-
       <address>
         Bangladesh Bank<br>
         Motijheel C/A, Dhaka 1000, Bangladesh<br>
-        <a href="mailto:provash.sarker@bb.org.bd">provash.sarker@bb.org.bd</a>
+        provash.econ[at]gmail.com
       </address>
-      <ul class="ids" aria-label="Research profiles">
-        <li><a href="https://orcid.org/0000-0002-2767-7252"><svg class="ic" aria-hidden="true"><use href="#i-orcid"/></svg>ORCID</a></li>
-        <li><a href="https://www.scopus.com/authid/detail.uri?authorId=57406426800"><svg class="ic" aria-hidden="true"><use href="#i-scopus"/></svg>Scopus</a></li>
-        <li><a href="https://www.webofscience.com/wos/author/record/AAC-7005-2022"><svg class="ic" aria-hidden="true"><use href="#i-clarivate"/></svg>Web of Science</a></li>
-        <li><a href="https://www.researchgate.net/profile/Provash-Kumer-Sarker"><svg class="ic" aria-hidden="true"><use href="#i-researchgate"/></svg>ResearchGate</a></li>
-        <li><a href="https://www.linkedin.com/in/provash-sarker-ph-d-61789326a"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a></li>
+      <ul class="ids">
+        <li><span>ORCID</span><a href="https://orcid.org/0000-0002-2767-7252" aria-label="ORCID profile"><svg class="ic" aria-hidden="true"><use href="#i-orcid"/></svg></a></li>
+        <li><span>Scopus</span><a href="https://www.scopus.com/authid/detail.uri?authorId=57406426800" aria-label="Scopus profile"><svg class="ic" aria-hidden="true"><use href="#i-scopus"/></svg></a></li>
+        <li><span>Web of Science</span><a href="https://www.webofscience.com/wos/author/record/AAC-7005-2022" aria-label="Web of Science profile"><svg class="ic" aria-hidden="true"><use href="#i-clarivate"/></svg></a></li>
+        <li><span>RePEc</span><a href="https://ideas.repec.org/f/psa2036.html" aria-label="RePEc profile"><svg class="ic" aria-hidden="true"><use href="#i-ideas-repec"/></svg></a></li>
+        <li><span>ResearchGate</span><a href="https://www.researchgate.net/profile/Provash-Kumer-Sarker" aria-label="ResearchGate profile"><svg class="ic" aria-hidden="true"><use href="#i-researchgate"/></svg></a></li>
+        <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/provash-sarker-ph-d-61789326a" aria-label="LinkedIn profile"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg></a></li>
       </ul>
     </div>
     <footer>© 2026 Provash Kumer Sarker. Views expressed in my research are my own and do not necessarily reflect those of Bangladesh Bank.</footer>
