@@ -257,6 +257,11 @@ h3{font-size:22px;margin:0 0 12px}
 .svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,40px) clamp(28px,5vw,64px)}
 .svc ul{padding-left:1.1em;margin:0}
 .svc li{margin-bottom:8px}
+.svc .mem{list-style:none;padding:0;display:grid;gap:8px}
+.mem li{margin:0}
+.mem a{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 12px 6px 6px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}
+.mem a:hover,.mem a:focus-visible{border-color:var(--acc);outline:none;color:var(--link)}
+.badge{flex:none;display:grid;place-items:center;width:52px;height:36px;border-radius:6px;background:var(--paper);border:1px solid var(--line);color:var(--acc);font:700 12.5px "Source Sans 3",sans-serif;letter-spacing:.02em}
 @media(max-width:820px){.svc{grid-template-columns:1fr}}
 </style>
 <section class="band" id="service">
@@ -282,8 +287,11 @@ h3{font-size:22px;margin:0 0 12px}
       </div>
       <div>
         <h3>Memberships</h3>
-        <ul>
-          <li>American Economic Association; Central Bank Research Association; Institute for New Economic Thinking (INET); World Economics Association; ICMStat (IMF); Institute of Bankers, Bangladesh</li>
+        <ul class="mem">
+          <li><a href="https://cebra.org/"><span class="badge" aria-hidden="true">CEBRA</span><span>Central Bank Research Association</span></a></li>
+          <li><a href="https://www.ineteconomics.org/"><span class="badge" aria-hidden="true">INET</span><span>Institute for New Economic Thinking</span></a></li>
+          <li><a href="https://www.worldeconomicsassociation.org/"><span class="badge" aria-hidden="true">WEA</span><span>World Economics Association</span></a></li>
+          <li><a href="https://compilershub.imf.org/"><span class="badge" aria-hidden="true">IMF</span><span>ICMStat (IMF)</span></a></li>
         </ul>
       </div>
     </div>
