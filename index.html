@@ -354,12 +354,16 @@ h3{font-size:22px;margin:0 0 12px}
 .svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,40px) clamp(28px,5vw,64px)}
 .svc ul{padding-left:1.1em;margin:0}
 .svc li{margin-bottom:8px}
+.svc .h3b{margin-top:28px}
+.roles .what span a{color:var(--link)}
 .svc .roles{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .roles li{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:14px;align-items:start;margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
 .roles .when{font:700 13.5px "Source Sans 3",sans-serif;color:var(--acc);padding-top:2px;white-space:nowrap}
 .roles .what{display:flex;flex-direction:column;gap:2px}
 .roles .what b{font-family:"Source Serif 4",serif;font-size:17.5px;line-height:1.25}
 .roles .what span{color:var(--mute);font-size:15.5px;line-height:1.45}
+.roles .what b i{font-style:italic}
+.roles .what b a{color:var(--link)}
 @media(max-width:600px){.roles li{grid-template-columns:1fr;gap:4px}}
 .memrow{grid-column:1/-1}
 .svc .mem{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -376,21 +380,26 @@ h3{font-size:22px;margin:0 0 12px}
     <h2>Service and teaching</h2>
     <div class="svc">
       <div>
-        <h3>Editorial and review</h3>
+        <h3>Academic service and editorial responsibilities</h3>
         <ul class="roles">
-          <li><span class="when">2027–2029</span><span class="what"><b>Programme Committee Member</b><span>Royal Economic Society (RES) Annual Conference</span></span></li>
-          <li><span class="when">2025–2026</span><span class="what"><b>Programme Committee</b><span>ITISE 2026, Gran Canaria · EFMA 2025 Annual Meetings, Athens</span></span></li>
-          <li><span class="when">2026</span><span class="what"><b>Invited expert evaluator</b><span>UKRI–University of Sussex Metascience Novelty Indicators Challenge</span></span></li>
-          <li><span class="when">30+ journals</span><span class="what"><b>Referee</b><span><i>Energy Economics</i>, <i>Applied Economics</i>, <i>Computational Economics</i>, <i>Economic Modelling</i> and others</span></span></li>
-          <li><span class="when">Current</span><span class="what"><b>Editorial Advisory Board</b><span><i>Heliyon Finance</i> (Elsevier)</span></span></li>
+          <li><span class="when">30+ journals</span><span class="what"><b><i>Energy Economics</i>, <i>Applied Economics</i>, <i>Computational Economics</i>, <i>Economic Modelling</i> and others</b><span>Referee</span></span></li>
+          <li><span class="when">Current</span><span class="what"><b><i>Heliyon Finance</i> (Elsevier)</b><span>Editorial Advisory Board</span></span></li>
         </ul>
-      </div>
-      <div>
-        <h3>Teaching and supervision</h3>
+        <h3 class="h3b">Teaching and supervision</h3>
         <ul>
           <li>Teaching Assistant, School of Economics and Management, Wuhan University (2018–2020): tutorials in introductory economics, R and Stata labs, guest lectures on climate economics and financial markets</li>
           <li>Co-supervised one doctoral student, Wuhan University (2021–2023)</li>
           <li>Supervising graduate research interns, Bangladesh Bank (2024–present)</li>
+        </ul>
+
+      </div>
+      <div>
+        <h3>Research evaluation and conference committees</h3>
+        <ul class="roles">
+          <li><span class="when">2027–2029</span><span class="what"><b>Royal Economic Society (RES) Annual Conference, UK</b><span>Programme Committee Member</span></span></li>
+          <li><span class="when">2026–2027</span><span class="what"><b>International Conference on Time Series and Forecasting (ITISE), Spain</b><span>Programme Committee Member</span></span></li>
+          <li><span class="when">2025</span><span class="what"><b><a href="https://www.efmaefm.org/">European Financial Management Association</a> (EFMA) 2025 Annual Meeting, Greece</b><span>Programme Committee Member</span></span></li>
+          <li><span class="when">2026</span><span class="what"><b>UKRI–University of Sussex Metascience Novelty Indicators Challenge</b><span>Invited expert evaluator</span></span></li>
         </ul>
       </div>
       <div class="memrow">
