@@ -230,6 +230,13 @@ h3{font-size:22px;margin:0 0 12px}
 .wp ol:last-child li:last-child{border-bottom:1px solid var(--line)}
 .wp .t{font-family:"Source Serif 4",serif;font-weight:600;font-size:18px;line-height:1.3;display:block}
 .wp .wl{display:inline-block;margin-top:4px;font-weight:700;font-size:15px}
+.wab{margin-top:4px}
+.wab summary{display:inline-flex;align-items:center;gap:4px;min-height:32px;font-weight:700;font-size:15px;color:var(--link);cursor:pointer;list-style:none}
+.wab summary::-webkit-details-marker{display:none}
+.wab summary::after{content:"▾";font-size:12px}
+.wab[open] summary::after{content:"▴"}
+.wab summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wab p{margin:6px 0 4px;padding:12px 16px;background:var(--paper);border:1px solid var(--line);border-radius:8px;font-size:15.5px;line-height:1.55;color:var(--ink)}
 .wp h4{font:700 14px "Source Sans 3",sans-serif;color:var(--acc);margin:22px 0 4px}
 .wp h4:first-child{margin-top:0}
 .note2{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:4px;margin-top:6px;background:var(--paper);border:1px solid var(--line);color:var(--mute)}
@@ -254,14 +261,14 @@ h3{font-size:22px;margin:0 0 12px}
         <div class="wp">
           <h4>Revise and resubmit</h4>
           <ol>
-            <li><span class="t">Nonlinear Policy Interactions and Optimal Green Lending by Banks</span></li>
+            <li><span class="t">Nonlinear Policy Interactions and Optimal Green Lending by Banks</span><details class="wab"><summary>Summary</summary><p>The paper develops a theoretical representative-bank model in which convex reallocation costs generate a nonlinear green-lending rule and a gradual adjustment path, and derives closed-form conditions under which carbon taxes, green subsidies and capital requirements reinforce or offset one another. An empirical test on 21 major Chinese banks confirms the predicted two-regime pattern: their green credit share rose by 0.17 percentage points a year before the 2022 Green Finance Guidelines and by 2.17 afterwards.</p></details></li>
             <li><span class="t">The Climate–Ageing–Labour Trap: Evidence from Bangladesh</span></li>
-            <li><span class="t">The Sending Country Trap: Demographic Aging and the Limits of Labor Export in Asia</span><span class="note2">ADBI policy paper</span></li>
+            <li><span class="t">The Sending Country Trap: Demographic Aging and the Limits of Labor Export in Asia</span><span class="note2">ADBI policy paper</span><details class="wab"><summary>Summary</summary><p>A model combining demographics, migration and remittances tests when emigration starts to constrain growth in Asian labour-exporting economies. Sri Lanka's labour-force growth ends in 2032 rather than 2045, Viet Nam faces a mainly demographic constraint, and remittances only narrowly outweigh output losses, pointing to labour-supply safeguards in migration policy.</p></details></li>
           </ol>
           <h4>Under review</h4>
           <ol>
-            <li><span class="t">Uncertainty Shocks Across Advanced and Emerging Economies: Transmission Beyond the Income-Group Divide</span></li>
-            <li><span class="t">Heat, AI and the Early Exit of Older Workers</span></li>
+            <li><span class="t">Uncertainty Shocks Across Advanced and Emerging Economies: Transmission Beyond the Income-Group Divide</span><details class="wab"><summary>Summary</summary><p>SVARs and panel local projections for 19 countries (1991–2026) show that policy uncertainty lowers industrial production almost everywhere, but the size of the fall does not follow income groups. What differs is transmission: demand-side in the US and UK, cost-push in Brazil, with emerging-market uncertainty far more country-specific.</p></details></li>
+            <li><span class="t">Heat, AI and the Early Exit of Older Workers</span><details class="wab"><summary>Summary</summary><p>Linking 3.6 million CPS observations to temperature and occupational exposure data, the paper finds that a month at 32°C or above raises older workers' labour-force exit rate by 0.31 percentage points, mostly into retirement. AI-exposed occupations show no significant rise in older-worker exits so far.</p></details></li>
           </ol>
           <h4>Preprints</h4>
           <ol>
@@ -312,6 +319,11 @@ h3{font-size:22px;margin:0 0 12px}
 .pubs .a b{color:var(--ink);font-weight:700}
 .pubs .v{font-size:15.5px}
 .pubs .go{align-self:start;font-weight:700;font-size:15px;white-space:nowrap;padding-top:3px}
+.pubs .go{display:flex;gap:14px;align-items:center}
+.pubs .go a{font-weight:700}
+.abt{font:700 15px "Source Sans 3",sans-serif;background:none;border:0;padding:0;color:var(--link);cursor:pointer;min-height:32px}
+.abt:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pubs .ab{grid-column:1/-1;margin:4px 0 2px;padding:12px 16px;background:var(--bg);border:1px solid var(--line);border-radius:8px;font-size:15.5px;line-height:1.55;color:var(--ink);max-width:80ch}
 .kind{font-size:12.5px;font-weight:700;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:1px 6px;margin-left:6px;white-space:nowrap}
 .empty{padding:24px 0;color:var(--mute)}
 @media(max-width:600px){.pubs li{grid-template-columns:1fr}#q{max-width:none;margin-left:0}}
@@ -453,23 +465,23 @@ footer{font-size:14px;color:var(--mute);margin-top:44px;padding-top:18px;border-
 <script>
 {
 const P=[
-{y:2026,k:'j',t:'Energy price shocks and climate concern: A causal forest analysis',a:'Provash Kumer Sarker',v:'Economics Bulletin',d:'46(2), 710–722',url:'https://www.accessecon.com/Pubs/EB/2026/Volume46/EB-26-V46-I2-P62.pdf'},
-{y:2026,k:'j',t:'Geopolitical risk, wartime economic policy uncertainty, and carbon intensity',a:'Provash Kumer Sarker',v:'Economics and Business Letters',d:'15(3), 202–214',doi:'10.17811/ebl.15.3.2026.202-214'},
-{y:2026,k:'j',t:'Tariffs and turmoil: Energy market volatility amid US–China trade escalation',a:'Provash Kumer Sarker',v:'Energy Research Letters',d:'7',doi:'10.46557/001c.156405'},
-{y:2025,k:'c',t:'Climate change and financial markets in emerging economies',a:'Provash Kumer Sarker',v:'Encyclopedia of Monetary Policy, Financial Markets and Banking',d:'Vol. 3, 237–242. Academic Press',doi:'10.1016/B978-0-44-313776-1.00287-7'},
-{y:2025,k:'c',t:'The monetary policy of climate change',a:'Provash Kumer Sarker',v:'Encyclopedia of Monetary Policy, Financial Markets and Banking',d:'Vol. 2, 40–49. Academic Press',doi:'10.1016/B978-0-44-313776-1.00162-8'},
-{y:2025,k:'j',t:'Inflation in tourism sector: New evidence from climate and geopolitical spillover effects',a:'Panagiotis Palaios, Provash Kumer Sarker, Flora Leventis',v:'International Journal of Tourism Research',d:'27(5)',doi:'10.1002/jtr.70116'},
-{y:2025,k:'j',t:'Nonlinear effects of climate policy uncertainty on carbon allowance and ESG prices: Evidence from the US',a:'Provash Kumer Sarker',v:'Energy Research Letters',d:'6(1)',doi:'10.46557/001c.94370'},
-{y:2025,k:'j',t:'Quantile effects of climate policy uncertainty, economic policy uncertainty, and interest rates on REIT returns: Evidence from the United States',a:'Provash Kumer Sarker, Xihui Haviour Chen',v:'Economic Notes',d:'54(2), e70012',doi:'10.1111/ecno.70012'},
-{y:2025,k:'j',t:'Real-world asset tokens and commodities: Static and dynamic linkages',a:'Aviral Kumar Tiwari, Mohammad Abdullah, Provash Kumer Sarker, Emmanuel Joel Aikins Abakah',v:'China Accounting and Finance Review',d:'1–30',doi:'10.1108/CAFR-05-2024-0054'},
-{y:2024,k:'j',t:"Assessing the impact of the indigenous farmers' food literacy on millet production: Evidence from Eastern India",a:'P. Swain, Ashis Kumar Pradhan, Provash Kumer Sarker',v:'Socio-Ecological Practice Research',d:'6(4), 483–501',doi:'10.1007/s42532-024-00201-0'},
-{y:2024,k:'j',t:'Tail risk intersection between tech-tokens and tech-stocks',a:'Mohammad Abdullah, Provash Kumer Sarker, Emmanuel Joel Aikins Abakah, Aviral Kumar Tiwari, Mohd Ziaur Rehman',v:'Global Finance Journal',d:'61',doi:'10.1016/j.gfj.2024.100989'},
-{y:2023,k:'j',t:'Asymmetric effects of climate policy uncertainty and energy prices on bitcoin prices',a:'Provash Kumer Sarker, Chi Keung Marco Lau, Ashis Kumar Pradhan',v:'Innovation and Green Development',d:'2(2)',doi:'10.1016/j.igd.2023.100048'},
-{y:2023,k:'j',t:'Asymmetric effects of geopolitical risks and uncertainties on green bond markets',a:'Yumei Tang, Xihui Haviour Chen, Provash Kumer Sarker, Sarra Baroudi',v:'Technological Forecasting and Social Change',d:'189',doi:'10.1016/j.techfore.2023.122348'},
-{y:2023,k:'j',t:'The asymmetric effects of energy inflation, agri-inflation and CPI on agricultural output: Evidence from the NARDL and SVAR models in the UK',a:'Alaa M. Soliman, Chi-Keung Lau, Yifei Cai, Provash Kumer Sarker, Shabbir Dastgir',v:'Energy Economics',d:'126',doi:'10.1016/j.eneco.2023.106920'},
-{y:2023,k:'j',t:'Asymmetric effects of climate policy uncertainty, geopolitical risk, and crude oil prices on clean energy prices',a:'Provash Kumer Sarker, Elie Bouri, Chi Keung Marco Lau',v:'Environmental Science and Pollution Research',d:'30, 15797–15807',doi:'10.1007/s11356-022-23020-w'},
-{y:2023,k:'j',t:'Short- and long-term interactions between Bitcoin and economic variables: Evidence from the US',a:'Lei Wang, Provash Kumer Sarker, Elie Bouri',v:'Computational Economics',d:'61(4), 1305–1330',doi:'10.1007/s10614-022-10247-5'},
-{y:2022,k:'j',t:'Co-movement and Granger causality between Bitcoin and M2, inflation and economic policy uncertainty: Evidence from the U.K. and Japan',a:'Provash Kumer Sarker, Lei Wang',v:'Heliyon',d:'8(10)',doi:'10.1016/j.heliyon.2022.e11178'},
+{y:2026,k:'j',t:'Energy price shocks and climate concern: A causal forest analysis',a:'Provash Kumer Sarker',v:'Economics Bulletin',d:'46(2), 710–722',url:'https://www.accessecon.com/Pubs/EB/2026/Volume46/EB-26-V46-I2-P62.pdf',ab:"Applying causal forests to US monthly data for 2004–2025, the paper estimates how oil price shocks shift public climate concern. High oil prices cut the Climate Concern Index by about 11.5 points, most strongly in downturns and depending on income, consumer sentiment and inflation, even as online search attention rises."},
+{y:2026,k:'j',t:'Geopolitical risk, wartime economic policy uncertainty, and carbon intensity',a:'Provash Kumer Sarker',v:'Economics and Business Letters',d:'15(3), 202–214',doi:'10.17811/ebl.15.3.2026.202-214',ab:"Using US monthly data for 2000–2024 and a quantile vector error-correction model, the paper links geopolitical risk and wartime policy uncertainty to carbon intensity. Geopolitical risk raises carbon intensity when emissions are high, policy uncertainty lowers it at both ends of the distribution, and adjustment speeds follow a U-shape."},
+{y:2026,k:'j',t:'Tariffs and turmoil: Energy market volatility amid US–China trade escalation',a:'Provash Kumer Sarker',v:'Energy Research Letters',d:'7',doi:'10.46557/001c.156405',ab:"An event study of the S&P 500 Energy and CSI 300 Energy indices around US–China tariff announcements. Each escalation raised volatility in both energy markets, with Chinese markets reacting earlier and more strongly."},
+{y:2025,k:'c',t:'Climate change and financial markets in emerging economies',a:'Provash Kumer Sarker',v:'Encyclopedia of Monetary Policy, Financial Markets and Banking',d:'Vol. 3, 237–242. Academic Press',doi:'10.1016/B978-0-44-313776-1.00287-7',ab:"This chapter sets out the economic theory and transmission channels through which climate change affects financial markets in emerging economies. It shows how causal discovery, machine learning and climate-risk models can be used to measure how exposed these markets are."},
+{y:2025,k:'c',t:'The monetary policy of climate change',a:'Provash Kumer Sarker',v:'Encyclopedia of Monetary Policy, Financial Markets and Banking',d:'Vol. 2, 40–49. Academic Press',doi:'10.1016/B978-0-44-313776-1.00162-8',ab:"This chapter examines how central banks can respond to climate change, which threatens price stability and financial assets. Extreme weather can push up inflation by disrupting food production and supply chains, while the clean-energy transition leaves fossil-intensive industries exposed, giving monetary policy a role in managing both risks."},
+{y:2025,k:'j',t:'Inflation in tourism sector: New evidence from climate and geopolitical spillover effects',a:'Panagiotis Palaios, Provash Kumer Sarker, Flora Leventis',v:'International Journal of Tourism Research',d:'27(5), e70116',doi:'10.1002/jtr.70116',ab:"Using 1997–2023 data for major European destinations, the paper combines quantile and TVP-VAR connectedness with nonparametric quantile regression to trace climate and geopolitical shocks into tourism-sector inflation. Both shocks pass through asymmetrically, with geopolitical risk the stronger force."},
+{y:2025,k:'j',t:'Nonlinear effects of climate policy uncertainty on carbon allowance and ESG prices: Evidence from the US',a:'Provash Kumer Sarker',v:'Energy Research Letters',d:'6(1)',doi:'10.46557/001c.94370',ab:"A nonlinear ARDL model on US monthly data for 2013–2022 tests whether rises and falls in climate policy uncertainty affect carbon allowance and ESG stock prices differently. Higher uncertainty lifts both California carbon allowance prices and S&P 500 ESG prices in the short and long run."},
+{y:2025,k:'j',t:'Quantile effects of climate policy uncertainty, economic policy uncertainty, and interest rates on REIT returns: Evidence from the United States',a:'Provash Kumer Sarker, Xihui Haviour Chen',v:'Economic Notes',d:'54(2), e70012',doi:'10.1111/ecno.70012',ab:"A quantile ARDL model on US monthly data for 2006–2023 traces how climate policy uncertainty, economic policy uncertainty and interest rates move REIT returns across the return distribution. Climate policy uncertainty matters in both the short and long run, with implications for hedging and portfolio choices."},
+{y:2025,k:'j',t:'Real-world asset tokens and commodities: Static and dynamic linkages',a:'Aviral Kumar Tiwari, Mohammad Abdullah, Provash Kumer Sarker, Emmanuel Joel Aikins Abakah',v:'China Accounting and Finance Review',d:'27(5), 759–788',doi:'10.1108/CAFR-05-2024-0054',ab:"With daily data for 2018–2023, a time-frequency connectedness approach and DCC-GARCH hedging models assess links between real-world asset tokens and commodities. The two are only weakly connected, though links tighten during major events and under high global uncertainty, leaving room for diversification."},
+{y:2024,k:'j',t:"Assessing the impact of the indigenous farmers' food literacy on millet production: Evidence from Eastern India",a:'P. Swain, Ashis Kumar Pradhan, Provash Kumer Sarker',v:'Socio-Ecological Practice Research',d:'6(4), 483–501',doi:'10.1007/s42532-024-00201-0',ab:"A survey of 100 tribal millet farmers in Koraput, Odisha, analysed with lasso regression, shows that food literacy (knowledge of land type, mechanisation and nutritional uses) raises millet production. Cultural attachment to millet also matters, supporting targeted schemes to promote and market millets."},
+{y:2024,k:'j',t:'Tail risk intersection between tech-tokens and tech-stocks',a:'Mohammad Abdullah, Provash Kumer Sarker, Emmanuel Joel Aikins Abakah, Aviral Kumar Tiwari, Mohd Ziaur Rehman',v:'Global Finance Journal',d:'61',doi:'10.1016/j.gfj.2024.100989',ab:"Using CAViaR tail-risk measures and a TVP-VAR connectedness approach, the paper finds moderate, time-varying links between the upside and downside tail risks of tech tokens and tech stocks. Global uncertainty drives tail-risk contagion, with clear lessons for diversification and risk management."},
+{y:2023,k:'j',t:'Asymmetric effects of climate policy uncertainty and energy prices on bitcoin prices',a:'Provash Kumer Sarker, Chi Keung Marco Lau, Ashis Kumar Pradhan',v:'Innovation and Green Development',d:'2(2)',doi:'10.1016/j.igd.2023.100048',ab:"A nonlinear ARDL model on 2013–2021 monthly data shows that rises in climate policy uncertainty and falls in energy prices lift Bitcoin prices in the short run, with larger long-run effects. Causality runs both ways between Bitcoin and climate policy uncertainty, and from energy prices to Bitcoin."},
+{y:2023,k:'j',t:'Asymmetric effects of geopolitical risks and uncertainties on green bond markets',a:'Yumei Tang, Xihui Haviour Chen, Provash Kumer Sarker, Sarra Baroudi',v:'Technological Forecasting and Social Change',d:'189',doi:'10.1016/j.techfore.2023.122348',ab:"A nonlinear ARDL model on 2012–2022 monthly data shows that rising US policy uncertainty and geopolitical acts lower green bond returns, while higher oil prices raise them. In the long run geopolitical threats also weigh on returns, so uncertainty should inform green investment and policy design."},
+{y:2023,k:'j',t:'The asymmetric effects of energy inflation, agri-inflation and CPI on agricultural output: Evidence from the NARDL and SVAR models in the UK',a:'Alaa M. Soliman, Chi-Keung Lau, Yifei Cai, Provash Kumer Sarker, Shabbir Dastgir',v:'Energy Economics',d:'126',doi:'10.1016/j.eneco.2023.106920',ab:"NARDL and SVAR models on UK monthly data for 2015–2022 show that rises in energy inflation, agflation and CPI reduce agricultural output, while declines raise it. The results matter for food-supply policy and for investors' hedging strategies."},
+{y:2023,k:'j',t:'Asymmetric effects of climate policy uncertainty, geopolitical risk, and crude oil prices on clean energy prices',a:'Provash Kumer Sarker, Elie Bouri, Chi Keung Marco Lau',v:'Environmental Science and Pollution Research',d:'30, 15797–15807',doi:'10.1007/s11356-022-23020-w',ab:"A nonlinear ARDL model on US data for 2001–2021 shows that climate policy uncertainty, geopolitical risk and oil prices move clean energy returns and volatility asymmetrically, with different short- and long-run effects. In the long run, climate policy uncertainty moves volatility more than returns."},
+{y:2023,k:'j',t:'Short- and long-term interactions between Bitcoin and economic variables: Evidence from the US',a:'Lei Wang, Provash Kumer Sarker, Elie Bouri',v:'Computational Economics',d:'61(4), 1305–1330',doi:'10.1007/s10614-022-10247-5',ab:"Wavelet coherence, wavelet-based VAR Granger causality and nonlinear causality tests on US monthly data for 2010–2020 trace how Bitcoin interacts with money supply, CPI and policy uncertainty. Money supply and uncertainty weigh on Bitcoin while CPI lifts it in the short run, supporting its hedging role, and volatility spills over in both directions."},
+{y:2022,k:'j',t:'Co-movement and Granger causality between Bitcoin and M2, inflation and economic policy uncertainty: Evidence from the U.K. and Japan',a:'Provash Kumer Sarker, Lei Wang',v:'Heliyon',d:'8(10)',doi:'10.1016/j.heliyon.2022.e11178',ab:"Wavelet coherence and linear and nonlinear Granger-causality tests on 2010–2020 monthly data examine how Bitcoin co-moves with M2, inflation and policy uncertainty in the UK and Japan. Bitcoin behaves as a short-run inflation hedge, with two-way causality and country-specific effects of money supply."},
 {y:2020,k:'j',t:'Analyzing urban sprawl and sustainable development in Dhaka, Bangladesh',a:'Lei Wang, Provash Kumer Sarker',v:'Journal of Economics and Sustainable Development',d:'11(6), 9–20'},
 {y:2020,k:'j',t:'COVID crisis: Fiscal, monetary and macro-financial policy responses',a:'Provash Kumer Sarker',v:'Theoretical and Applied Economics',d:'27(3), 41–54'}
 ];
@@ -481,7 +493,7 @@ const list=document.getElementById('pubList'),count=document.getElementById('cou
 function link(p){return p.doi?'https://doi.org/'+p.doi:p.url?p.url:'https://scholar.google.com/scholar?q='+encodeURIComponent('"'+p.t+'"')}
 function render(){
   const ql=q.trim().toLowerCase();
-  const rows=P.filter(p=>(kind==='all'||p.k===kind)&&(!ql||(p.t+' '+p.a+' '+p.v+' '+p.y).toLowerCase().includes(ql)));
+  const rows=P.filter(p=>(kind==='all'||p.k===kind)&&(!ql||(p.t+' '+p.a+' '+p.v+' '+p.y+' '+(p.ab||'')).toLowerCase().includes(ql)));
   count.textContent=rows.length+' of '+P.length+' publications';
   if(!rows.length){list.innerHTML='<p class="empty">No publications match that search.</p>';return}
   const years=[...new Set(rows.map(p=>p.y))];
@@ -489,13 +501,14 @@ function render(){
     '<li><div><div class="t">'+esc(p.t)+(kind==='all'&&p.k!=='j'?'<span class="kind">'+KN[p.k]+'</span>':'')+'</div>'+
     '<div class="a">'+esc(p.a).replace(me,'<b>'+me+'</b>')+'</div>'+
     '<div class="v">'+(p.k==='c'?'In ':'')+'<i>'+esc(p.v)+'</i>'+(p.d?', '+esc(p.d):'')+'</div></div>'+
-    '<a class="go" href="'+link(p)+'">'+(p.doi?'DOI ↗':p.url?'PDF ↗':'Find ↗')+'</a></li>').join('')+'</ol>').join('');
+    '<div class="go">'+(p.ab?'<button type="button" class="abt" aria-expanded="false">Summary ▾</button>':'')+'<a href="'+link(p)+'">'+(p.doi?'DOI ↗':p.url?'PDF ↗':'Find ↗')+'</a></div>'+(p.ab?'<p class="ab" hidden>'+esc(p.ab)+'</p>':'')+'</li>').join('')+'</ol>').join('');
 }
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
   kind=b.dataset.k;
   document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
   render();
 }));
+list.addEventListener('click',e=>{const b=e.target.closest('.abt');if(!b)return;const ab=b.closest('li').querySelector('.ab');const open=ab.hidden;ab.hidden=!open;b.setAttribute('aria-expanded',String(open));b.textContent=open?'Summary ▴':'Summary ▾'});
 document.getElementById('q').addEventListener('input',e=>{q=e.target.value;render()});
 render();
 }
