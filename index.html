@@ -233,8 +233,8 @@ h3{font-size:22px;margin:0 0 12px}
 .wab{margin-top:4px}
 .wab summary{display:inline-flex;align-items:center;gap:4px;min-height:32px;font-weight:700;font-size:15px;color:var(--link);cursor:pointer;list-style:none}
 .wab summary::-webkit-details-marker{display:none}
-.wab summary::after{content:"▾";font-size:12px}
-.wab[open] summary::after{content:"▴"}
+.wab summary::after{content:"+";font-size:17px;line-height:1}
+.wab[open] summary::after{content:"−"}
 .wab summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .wab p{margin:6px 0 4px;padding:12px 16px;background:var(--paper);border:1px solid var(--line);border-radius:8px;font-size:15.5px;line-height:1.55;color:var(--ink)}
 .wp h4{font:700 14px "Source Sans 3",sans-serif;color:var(--acc);margin:22px 0 4px}
@@ -499,14 +499,14 @@ function render(){
     '<li><div><div class="t">'+esc(p.t)+(kind==='all'&&p.k!=='j'?'<span class="kind">'+KN[p.k]+'</span>':'')+'</div>'+
     '<div class="a">'+esc(p.a).replace(me,'<b>'+me+'</b>')+'</div>'+
     '<div class="v">'+(p.k==='c'?'In ':'')+'<i>'+esc(p.v)+'</i>'+(p.d?', '+esc(p.d):'')+'</div></div>'+
-    '<div class="go">'+(p.ab?'<button type="button" class="abt" aria-expanded="false">Summary ▾</button>':'')+'<a href="'+link(p)+'">'+(p.doi?'DOI ↗':p.url?'PDF ↗':'Find ↗')+'</a></div>'+(p.ab?'<p class="ab" hidden>'+esc(p.ab)+'</p>':'')+'</li>').join('')+'</ol>').join('');
+    '<div class="go">'+(p.ab?'<button type="button" class="abt" aria-expanded="false">Summary +</button>':'')+'<a href="'+link(p)+'">'+(p.doi?'DOI ↗':p.url?'PDF ↗':'Find ↗')+'</a></div>'+(p.ab?'<p class="ab" hidden>'+esc(p.ab)+'</p>':'')+'</li>').join('')+'</ol>').join('');
 }
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
   kind=b.dataset.k;
   document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
   render();
 }));
-list.addEventListener('click',e=>{const b=e.target.closest('.abt');if(!b)return;const ab=b.closest('li').querySelector('.ab');const open=ab.hidden;ab.hidden=!open;b.setAttribute('aria-expanded',String(open));b.textContent=open?'Summary ▴':'Summary ▾'});
+list.addEventListener('click',e=>{const b=e.target.closest('.abt');if(!b)return;const ab=b.closest('li').querySelector('.ab');const open=ab.hidden;ab.hidden=!open;b.setAttribute('aria-expanded',String(open));b.textContent=open?'Summary −':'Summary +'});
 document.getElementById('q').addEventListener('input',e=>{q=e.target.value;render()});
 render();
 }
